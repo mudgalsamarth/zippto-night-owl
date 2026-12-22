@@ -2,6 +2,8 @@
 
 A reproducible analytics project for the Zippto Night Owl v1.1 assignment. It contains the analysis scripts, DuckDB SQL, Streamlit dashboard, question answers, findings and CFO memo.
 
+> **Live dashboard:** [Open Zippto Night Owl on Vercel](https://zippto-night-owl-alpha.vercel.app)
+
 > **Dataset note:** The original assignment data is not committed in this repository because the source and derived CSVs are large. Download the provided v1.1 ZIP and extract its nine source files into `data/raw/`. The expected files are `orders.csv`, `customers.csv`, `riders.csv`, `stores.csv`, `experiment_assignment.csv`, `cost_rider_by_hour.csv`, `cost_sheet.json`, `questions.md` and `README.md`.
 
 ## Quick start
@@ -32,6 +34,7 @@ Run DuckDB SQL from the repository root in this order:
 - `outputs/` — answer tables and analysis outputs
 - `app/` — Streamlit dashboard
 - `reports/` — full report and CFO memo
+- `app/` at the repository root also contains the Next.js frontend used by Vercel.
 
 ## Definitions
 Night is 00:00–03:59 IST. Launch starts 2026-09-28 00:00 IST. Legacy POS timestamps marked UTC are converted to Asia/Kolkata; app timestamps are treated as local IST. Revenue and cost formulas follow the supplied cost sheet and rider-hour cost table. Refund rows are linked to parent orders by removing the `-R` suffix.
@@ -39,17 +42,5 @@ Night is 00:00–03:59 IST. Launch starts 2026-09-28 00:00 IST. Legacy POS times
 ## Reproducibility
 The report and answer outputs in this repository are calculated from the supplied v1.1 dataset. Place the source files in `data/raw/` before rebuilding.
 
-
-## Deploy the web dashboard on Vercel
-
-The repository now includes a Next.js App Router frontend for Vercel. The original Streamlit implementation remains under `app/streamlit_app.py` for reference, but Vercel should deploy the Next.js app.
-
-1. Open https://vercel.com/new and sign in with GitHub.
-2. Import `mudgalsamarth/zippto-night-owl`.
-3. Keep the **Root Directory** as the repository root (`./`).
-4. Framework Preset should be **Next.js**.
-5. Build command: `npm run build` (default).
-6. Output directory: leave the default.
-7. Click **Deploy**.
-
-The Next.js page reads the verified aggregate files in `outputs/` at build/runtime. No raw customer/order-level dataset or environment variables are required for this public aggregate dashboard.
+## Vercel deployment
+The live Next.js dashboard is deployed at [https://zippto-night-owl-alpha.vercel.app](https://zippto-night-owl-alpha.vercel.app). The original Streamlit implementation remains available in `app/streamlit_app.py` for local use. The deployed dashboard reads verified aggregate files from `outputs/`; raw customer/order-level data is not exposed.
