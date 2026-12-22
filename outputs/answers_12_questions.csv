@@ -1,0 +1,13 @@
+question,answer,unit,definition
+Q1,316981,orders,Clean delivered non-test orders after deduplication across all weeks
+Q2,"Bengaluru 32123771.74; Mumbai 29164027.49; Gurugram 17017372.66; Hyderabad 16815852.52",INR,Net GMV since launch by city after linked refunds
+Q3,16.89,percent,Night orders 00:00-03:59 IST divided by delivered orders since launch
+Q4,"Night 475.08; Day 575.30",INR,Average GMV per delivered order since launch
+Q5,"Night 80.31; Day 66.58",percent,Delivered within promised minutes
+Q6,"Night -21.52; Day 97.17",INR per order,Contribution after variable costs and night store fixed costs
+Q7,Hyderabad,city,Lowest fully loaded night contribution margin per order
+Q8,85.72,percent,Share of night buyers with at least two night orders since launch
+Q9,"Night 2.72; Day 1.81",percent,Linked refunded GMV divided by delivered GMV
+Q10,3702,rows,Duplicate order rows removed
+Q11,102224,rows,Raw rows with UTC timestamp marker
+Q12,14.86,percent lift,Night orders per assigned user free delivery versus control
