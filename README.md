@@ -38,3 +38,18 @@ Night is 00:00–03:59 IST. Launch starts 2026-09-28 00:00 IST. Legacy POS times
 
 ## Reproducibility
 The report and answer outputs in this repository are calculated from the supplied v1.1 dataset. Place the source files in `data/raw/` before rebuilding.
+
+
+## Deploy the web dashboard on Vercel
+
+The repository now includes a Next.js App Router frontend for Vercel. The original Streamlit implementation remains under `app/streamlit_app.py` for reference, but Vercel should deploy the Next.js app.
+
+1. Open https://vercel.com/new and sign in with GitHub.
+2. Import `mudgalsamarth/zippto-night-owl`.
+3. Keep the **Root Directory** as the repository root (`./`).
+4. Framework Preset should be **Next.js**.
+5. Build command: `npm run build` (default).
+6. Output directory: leave the default.
+7. Click **Deploy**.
+
+The Next.js page reads the verified aggregate files in `outputs/` at build/runtime. No raw customer/order-level dataset or environment variables are required for this public aggregate dashboard.
