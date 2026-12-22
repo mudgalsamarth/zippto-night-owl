@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.streamlit/
+*.pyc
+.DS_Store
+data/raw/*.csv
+data/processed/*.csv
