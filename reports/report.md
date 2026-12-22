@@ -4,8 +4,8 @@
 Night delivery has repeat demand but is currently loss-making after store fixed costs. Since launch, 29,343 night orders were delivered out of 173,726 delivered orders (16.89%). Fully loaded night contribution margin is **-₹21.52/order**, compared with **+₹97.17/order** for day orders.
 
 ## M1 — Data quality
-- Raw order rows: 340,249; duplicate order rows removed: 3,702.
-- Test orders excluded after deduplication: 900.
+- Raw order rows: 340,249; duplicate order rows removed: 3,702, leaving **336,547** deduplicated rows.
+- Test orders excluded after deduplication: 900; the final clean delivered, non-test analysis set contains **316,981** orders.
 - UTC-stamped raw rows: 102,224. Legacy POS timestamps were converted from UTC to Asia/Kolkata; app timestamps were treated as local IST.
 - City aliases normalized to Bengaluru, Mumbai, Gurugram and Hyderabad.
 - Delivered, refunded and cancelled statuses were retained separately in staging. Analysis uses delivered non-test orders and separately linked refund rows.
@@ -41,4 +41,4 @@ The live dashboard is deployed at [Zippto Night Owl — Vercel](https://zippto-n
 See [the CFO decision memo](./cfo_memo.md). Recommendation: do not scale uniformly; continue only a controlled city-level pilot with fully loaded contribution-margin guardrails.
 
 ## M7 — AI judgment
-AI accelerated data profiling, SQL/Python drafting, metric synthesis and report writing. Headline figures were calculated from the uploaded CSV/JSON files and cross-checked against the assignment definitions. UTC timestamps were converted to IST before assigning night/day to avoid misclassifying midnight orders. Limitations: rider cost is modeled from the supplied hourly schedule; experiment frequency lift does not alone prove long-run profitability.
+AI accelerated data profiling, SQL/Python drafting, metric synthesis and report writing. Headline figures were calculated from the uploaded CSV/JSON files and cross-checked against the assignment definitions. UTC timestamps were converted to IST before assigning night/day to avoid misclassifying midnight orders. **One implementation error caught during validation:** an early night fixed-cost allocation did not correctly distribute the ₹2,300 store-night cost across the delivered orders belonging to each enabled store-night. The allocation was corrected at the store-night/order level, and the resulting night total was reconciled to -₹631,513 (-₹21.52 per order). Limitations: rider cost is modeled from the supplied hourly schedule; experiment frequency lift does not alone prove long-run profitability.
