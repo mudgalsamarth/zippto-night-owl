@@ -17,16 +17,16 @@ Net revenue = 22% × (GMV − discount) + delivery fee. Variable contribution = 
 - Store-nights modeled: 896; zero-order store-nights: 0.
 
 ## M3 — Twelve business questions
-See `outputs/answers_12_questions.csv` for the answer table. Headline results: Q1 316,981 delivered orders; Q3 night share 16.89%; Q4 night AOV ₹475.08 vs day ₹575.30; Q5 on-time night 80.31% vs day 66.58%; Q6 night CM/order -₹21.52 vs day +₹97.17; Q7 weakest city Hyderabad; Q8 repeat rate 85.72%; Q9 refund rate night 2.72% vs day 1.81%; Q10 duplicates 3,702; Q11 UTC rows 102,224; Q12 free-delivery lift 14.86%.
+See [the answer table](../outputs/answers_12_questions.csv) for the 12 answers and definitions. Headline results: Q1 316,981 delivered orders; Q3 night share 16.89%; Q4 night AOV ₹475.08 vs day ₹575.30; Q5 on-time night 80.31% vs day 66.58%; Q6 night CM/order -₹21.52 vs day +₹97.17; Q7 weakest city Hyderabad; Q8 repeat rate 85.72%; Q9 refund rate night 2.72% vs day 1.81%; Q10 duplicates 3,702; Q11 UTC rows 102,224; Q12 free-delivery lift 14.86%.
 
 ## M4 — Free-delivery experiment
 Night orders per assigned user were 0.7467 for free delivery and 0.6501 for control, a 14.86% lift (Welch p=1.66e-10; 95% CI for difference [0.0670, 0.1262]). Weekly lift weakened from +36.57% in week 9 to approximately zero in week 16 (-0.03%). A frequency increase is not proof of incremental profit; incentive cost and contribution per assigned user must be evaluated before rollout.
 
 ## M5 — Dashboard
-Run `streamlit run app/streamlit_app.py`. Filters include city, hour band, week and experiment group, with KPI cards, trend, city/hour drill-down and order detail.
+The live dashboard is deployed at [Zippto Night Owl — Vercel](https://zippto-night-owl-alpha.vercel.app). It presents operating-window KPIs, city-level night contribution margin, net GMV by city, and weekly free-delivery experiment results. Available controls include operating window, city, experiment week and experiment group. The dashboard uses verified aggregate outputs; it does not expose customer/order-level records. The Streamlit implementation is retained for local execution with `streamlit run app/streamlit_app.py`.
 
 ## M6 — CFO memo
-See `reports/cfo_memo.md`. Recommendation: do not scale uniformly; continue only a controlled city-level pilot with fully loaded contribution-margin guardrails.
+See [the CFO decision memo](./cfo_memo.md). Recommendation: do not scale uniformly; continue only a controlled city-level pilot with fully loaded contribution-margin guardrails.
 
 ## M7 — AI judgment
 AI accelerated data profiling, SQL/Python drafting, metric synthesis and report writing. Headline figures were calculated from the uploaded CSV/JSON files and cross-checked against the assignment definitions. UTC timestamps were converted to IST before assigning night/day to avoid misclassifying midnight orders. Limitations: rider cost is modeled from the supplied hourly schedule; experiment frequency lift does not alone prove long-run profitability.
