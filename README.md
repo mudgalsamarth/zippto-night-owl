@@ -1,24 +1,22 @@
 # Zippto Night Owl — Are late-night orders making or losing money?
 
-A reproducible analytics project for the Zippto Night Owl v1.1 assignment. It contains the analysis scripts, DuckDB SQL, dashboards, question answers, findings and CFO memo.
+A reproducible analytics project for the Zippto Night Owl v1.1 assignment. It contains the analysis scripts, DuckDB SQL, interactive Streamlit dashboard, question answers, findings and CFO memo.
 
-> **Primary dashboard (Streamlit):** Deploy from [Streamlit Community Cloud](https://share.streamlit.io/) using this repository and the app file `app/streamlit_app.py`.
->
-> **Vercel backup:** [Open the Next.js dashboard](https://zippto-night-owl-samarth-fbfc.vercel.app)
+> **Live dashboard (Streamlit):** [Open Zippto Night Owl](https://zippto-night-owl-trghy6zgagestvlmsackoj.streamlit.app/)
 
 > **Dataset note:** The original assignment data is not committed to this repository. The public dashboard uses privacy-safe precomputed aggregates in `outputs/`; customer identifiers and individual order records are not exposed.
 
-## Deploy the Streamlit dashboard
+## Run or deploy the Streamlit dashboard
 
+### Streamlit Community Cloud
 1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with GitHub.
 2. Select **Create app** and choose repository `mudgalsamarth/zippto-night-owl`, branch `main`.
 3. Set **Main file path** to `app/streamlit_app.py`.
-4. Keep the app on the default Python runtime and select **Deploy**.
+4. Select **Deploy**.
 
-The app reads only the checked-in aggregate files in `outputs/`, so it does not need the original order-level dataset to start.
+The deployed app reads the checked-in aggregate files in `outputs/`, so the original order-level dataset is not required to launch the public dashboard.
 
-## Quick start locally
-
+### Run locally
 ```bash
 pip install -r requirements.txt
 streamlit run app/streamlit_app.py
@@ -49,10 +47,9 @@ Run DuckDB SQL from the repository root in this order:
 
 - `data/raw/` — original assignment inputs (download separately; not published)
 - `data/processed/` — generated clean datasets
-- `sql/` — DuckDB data model and M3 question queries
+- `sql/` — DuckDB data model and business-question queries
 - `outputs/` — verified analysis outputs and privacy-safe aggregates
-- `app/streamlit_app.py` — primary Streamlit dashboard
-- `app/` — Next.js backup dashboard
+- `app/streamlit_app.py` — Streamlit dashboard entry point
 - `reports/` — full analysis report and CFO memo
 
 ## Definitions
