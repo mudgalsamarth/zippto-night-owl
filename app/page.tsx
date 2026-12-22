@@ -17,5 +17,6 @@ export default function Home() {
   const cityCm = readCsv("night_cm_by_city.csv");
   const cityGmv = readCsv("net_gmv_by_city.csv");
   const weekly = readCsv("weekly_experiment_lift.csv");
-  return <Dashboard summary={summary} cityCm={cityCm} cityGmv={cityGmv} weekly={weekly} />;
+  const cityHourly = readCsv("city_hourly_metrics_since_launch.csv");
+  return <Dashboard summary={summary} cityCm={cityCm} cityGmv={cityGmv} weekly={weekly} cityHourly={cityHourly} />;
 }
